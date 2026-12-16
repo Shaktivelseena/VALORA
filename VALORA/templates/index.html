@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VALORA — a considered edit of modern fashion for men and women.">
+  <title>VALORA | The Art of Everyday Style</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="announcement">✦ Complimentary shipping on orders above ₹999 <span>|</span> Easy returns <span>|</span> Made for your everyday ✦</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="VALORA home"><span class="brand-mark">V</span><span>VALORA</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a class="active" href="#home">Home</a><a href="#men">Men</a><a href="#women">Women</a>
+      <a href="#collections">Collections</a><a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-box"><input id="productSearch" type="search" placeholder="Search the collection..." aria-label="Search products"><span>⌕</span></label>
+      <button class="icon-button" aria-label="Account">♙</button>
+      <button class="icon-button" aria-label="Wishlist">♡</button>
+      <button class="icon-button cart-button" id="cartButton" aria-label="Shopping bag">♧ <small id="cartCount">0</small></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> THE ART OF EVERYDAY STYLE</p>
+        <h1>Style that<br><em>speaks</em> softly.</h1>
+        <p class="hero-description">A considered collection of timeless essentials and modern silhouettes, for every version of you.</p>
+        <a class="button button-gold" href="#collections">Explore the collection <span>↗</span></a>
+        <p class="hero-note">NEW SEASON · NEW PERSPECTIVE</p>
+      </div>
+      <div class="hero-visual">
+        {% if true %}
+        <img src="{{ url_for('static', filename='images/valora-hero.png') }}" alt="VALORA fashion campaign featuring modern men's and women's style" onerror="this.style.display='none'; this.parentElement.classList.add('image-fallback')">
+        {% endif %}
+        <div class="visual-caption"><span>01 / 03</span><span>THE SIGNATURE EDIT</span></div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Shopping benefits">
+      <div><b>✧</b><span><strong>Thoughtful quality</strong><small>Made to be worn on repeat</small></span></div>
+      <div><b>◇</b><span><strong>Secure checkout</strong><small>Your details stay protected</small></span></div>
+      <div><b>↺</b><span><strong>Easy returns</strong><small>Within 7 days of delivery</small></span></div>
+      <div><b>♡</b><span><strong>Here to help</strong><small>Customer care, always</small></span></div>
+    </section>
+
+    <section class="section categories" id="collections">
+      <div class="section-heading"><p class="eyebrow">A WORLD OF VALORA</p><h2>Find your <em>everyday</em>.</h2><p>Pieces that feel like you, wherever the day takes you.</p></div>
+      <div class="category-grid">
+        <a class="category-card men-card" id="men" href="#products"><span>01 / THE MENSWEAR EDIT</span><strong>For him</strong><i>Explore menswear ↗</i></a>
+        <a class="category-card women-card" id="women" href="#products"><span>02 / THE WOMENSWEAR EDIT</span><strong>For her</strong><i>Explore womenswear ↗</i></a>
+        <a class="category-card new-card" href="#products"><span>03 / JUST ARRIVED</span><strong>New arrivals</strong><i>Discover what's new ↗</i></a>
+      </div>
+    </section>
+
+    <section class="section products" id="products">
+      <div class="products-heading"><div><p class="eyebrow">THE VALORA SELECTION</p><h2>Curated <em>for you.</em></h2></div><a href="#products" class="text-link">View all pieces ↗</a></div>
+      <div class="product-grid" id="productGrid">
+        <article class="product-card" data-name="The tailored shirt" data-category="men">
+          <div class="product-image product-one"><span class="product-tag">BESTSELLER</span><button class="wish" aria-label="Add The Tailored Shirt to wishlist">♡</button></div>
+          <div class="product-info"><div><h3>The Tailored Shirt</h3><p>Men · Soft cotton</p></div><strong>₹1,499</strong></div><button class="add-button" data-product="The Tailored Shirt">Add to bag <span>+</span></button>
+        </article>
+        <article class="product-card" data-name="The everyday dress" data-category="women">
+          <div class="product-image product-two"><button class="wish" aria-label="Add The Everyday Dress to wishlist">♡</button></div>
+          <div class="product-info"><div><h3>The Everyday Dress</h3><p>Women · Fluid fit</p></div><strong>₹2,199</strong></div><button class="add-button" data-product="The Everyday Dress">Add to bag <span>+</span></button>
+        </article>
+        <article class="product-card" data-name="The relaxed knit" data-category="men">
+          <div class="product-image product-three"><span class="product-tag">NEW</span><button class="wish" aria-label="Add The Relaxed Knit to wishlist">♡</button></div>
+          <div class="product-info"><div><h3>The Relaxed Knit</h3><p>Unisex · Textured knit</p></div><strong>₹1,899</strong></div><button class="add-button" data-product="The Relaxed Knit">Add to bag <span>+</span></button>
+        </article>
+        <article class="product-card" data-name="The classic co-ord" data-category="women">
+          <div class="product-image product-four"><button class="wish" aria-label="Add The Classic Co-ord to wishlist">♡</button></div>
+          <div class="product-info"><div><h3>The Classic Co-ord</h3><p>Women · Two-piece set</p></div><strong>₹2,499</strong></div><button class="add-button" data-product="The Classic Co-ord">Add to bag <span>+</span></button>
+        </article>
+      </div>
+      <p class="demo-note">Preview products are sample catalogue items. Product images, inventory and checkout can be connected to the database in the next development phase.</p>
+    </section>
+
+    <section class="quote-band" id="about"><p class="eyebrow">OUR POINT OF VIEW</p><h2>Less, but <em>better.</em></h2><p>We believe personal style is not about having more. It is about choosing well, wearing often, and feeling entirely yourself.</p></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top"><div><a class="brand footer-brand" href="#"><span class="brand-mark">V</span><span>VALORA</span></a><p>The art of everyday style.</p></div><div><h4>Explore</h4><a href="#men">Men</a><a href="#women">Women</a><a href="#collections">Collections</a></div><div><h4>Help</h4><a href="#about">Our story</a><a href="#contact">Contact</a><a href="#contact">Shipping & returns</a></div><div id="contact"><h4>Stay in the know</h4><p>Notes on new arrivals and considered style.</p><form id="newsletterForm"><input type="email" placeholder="Your email address" required><button aria-label="Subscribe">→</button></form></div></div>
+    <div class="footer-bottom"><span>© 2026 VALORA. All rights reserved.</span><span>Designed with intention.</span></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
